@@ -1,0 +1,178 @@
+/* src/app/globals.css */
+
+/* ابتدا Tailwind را ایمپورت کن */
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+/* فونت Shabnam */
+@font-face {
+  font-family: 'Shabnam';
+  src: url('/fonts/Shabnam.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Shabnam';
+  src: url('/fonts/Shabnam-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* متغیرهای CSS */
+:root {
+  --foreground-rgb: 23, 23, 23;
+  --background-start-rgb: 250, 250, 250;
+  --background-end-rgb: 255, 255, 255;
+  --color-primary: 124, 58, 237;
+  --color-primary-dark: 109, 40, 217;
+}
+
+/* Reset و Base Styles */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  font-family: 'Shabnam', system-ui, -apple-system, Tahoma, Geneva, Verdana, sans-serif;
+  direction: rtl;
+  scroll-behavior: smooth;
+  text-rendering: optimizeSpeed;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* لینک‌ها */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Focus States برای دسترسی‌پذیری */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid rgb(var(--color-primary));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* اسکرول بار سفارشی */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* بهینه‌سازی تصاویر */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* جلوگیری از highlight روی tap در موبایل */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* کلاس‌های کاربردی */
+.text-balance {
+  text-wrap: balance;
+}
+
+.tap-highlight-transparent {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.perf-optimized {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000;
+}
+
+/* تایپوگرافی ریسپانسیو */
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+  
+  body {
+    line-height: 1.5;
+  }
+}
+
+/* بهبود تعامل لمسی در موبایل */
+@media (hover: none) and (pointer: coarse) {
+  button, 
+  a, 
+  [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* پشتیبانی از مرورگرهای قدیمی */
+@supports not (font-variation-settings: normal) {
+  html {
+    font-family: 'Shabnam', Tahoma, Geneva, Verdana, sans-serif;
+  }
+}
+
+/* انیمیشن‌های سفارشی */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* انتخاب متن */
+::selection {
+  background-color: rgb(var(--color-primary));
+  color: white;
+}
+
+::-moz-selection {
+  background-color: rgb(var(--color-primary));
+  color: white;
+}

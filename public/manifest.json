@@ -1,0 +1,11 @@
+{
+  "name": "بوکان‌کات",
+  "short_name": "بوکان‌کات", 
+  "description": "سیستم مدیریت آرایشگاه‌های بوکان",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#7c3aed",
+  "background_color": "#ffffff",
+  "lang": "fa",
+  "dir": "rtl"
+}
